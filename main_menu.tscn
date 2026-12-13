@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://blbmq41y1w8md"]
 
+[ext_resource type="Script" uid="uid://dyp4aod4iqwt4" path="res://main_menu.gd" id="1_06t4h"]
+
 [node name="Control" type="Control" unique_id=855317825]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_06t4h")
 
 [node name="Label" type="Label" parent="." unique_id=170036061]
 layout_mode = 0
@@ -32,3 +35,5 @@ offset_top = 400.0
 offset_right = 648.0
 offset_bottom = 504.0
 text = "Credits ^^"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
