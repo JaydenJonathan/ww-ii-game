@@ -10,9 +10,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group('Enemy'):
+	if(body.is_in_group('Enemy')):
 		queue_free()
-	$Timer.start(3)
+	$Timer.start(1)
 
 
 func _on_timer_timeout() -> void:

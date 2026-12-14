@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group('boelete'):
 		# When the enemy dies, we must delete the parent so the empty car disappears
-		health -= 1
+		health -= 2
 		body.queue_free()
 		if health <= 0:
 			globl.money += 20

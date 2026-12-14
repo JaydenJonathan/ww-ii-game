@@ -6,9 +6,9 @@
 
 [sub_resource type="Curve2D" id="Curve2D_sugp2"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -3, 536, 0, 0, 0, 0, 443, 532, 0, 0, 0, 0, 438, 55, 0, 0, 0, 0, 734, 58, 0, 0, 0, 0, 731, 539, 0, 0, 0, 0, 1151, 546, 0, 0, 0, 0, 1278, 578)
+"points": PackedVector2Array(0, 0, 0, 0, -3, 536, 0, 0, 0, 0, 189, 542, 0, 0, 0, 0, 438, 55, 0, 0, 0, 0, 734, 58, 0, 0, 0, 0, 752, 539, 0, 0, 0, 0, 853, 540, 0, 0, 0, 0, 855, 542, 0, 0, 0, 0, 852, 61, 0, 0, 0, 0, 1151, 71, 0, 0, 0, 0, 1431, 62)
 }
-point_count = 7
+point_count = 10
 
 [node name="Node2D" type="Node2D" unique_id=199880070]
 script = ExtResource("1_sugp2")
@@ -38,6 +38,7 @@ offset_left = 41.0
 offset_top = 32.0
 offset_right = 168.0
 offset_bottom = 103.0
+rotation = 0.0011505183
 theme_override_font_sizes/font_size = 30
 text = "MONEY:
 "
