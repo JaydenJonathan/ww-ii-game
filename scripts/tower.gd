@@ -42,7 +42,7 @@ func _on_timer_timeout() -> void:
 		# 1. Add it to the world FIRST
 		# (Adding it to get_parent() is better so the bullet doesn't drag the tower with it)
 		get_parent().add_child(boelet)
-		
+		boelet.add_to_group('boelete')
 		# 2. NOW set its global position and rotation
 		boelet.global_position = $Turret.global_position
 		boelet.global_rotation = $Turret.global_rotation

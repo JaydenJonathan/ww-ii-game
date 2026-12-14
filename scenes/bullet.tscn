@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y25gk"]
 size = Vector2(20, 56.010773)
 
-[node name="Bullet" type="CharacterBody2D" unique_id=1557251623]
+[node name="Bullet" type="CharacterBody2D" unique_id=1557251623 groups=["boelete"]]
 rotation = 0.03354156
 script = ExtResource("1_y25gk")
 
