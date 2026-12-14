@@ -23,10 +23,11 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	ls.append(body)
-	print("SOMETHING ENTERED: ", body.name, " POS: ", body.global_position)
-	tracking = true
-	print(ls)
+	if body.is_in_group('Enemy'):
+		ls.append(body)
+		print("SOMETHING ENTERED: ", body.name, " POS: ", body.global_position)
+		tracking = true
+		print(ls)
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:

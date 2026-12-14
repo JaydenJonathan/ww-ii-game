@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dyp4aod4iqwt4" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 
-[node name="Control" type="Control" unique_id=855317825]
+[node name="Control" type="Control" unique_id=855317825 groups=["Enemy"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
