@@ -7,3 +7,13 @@ func _physics_process(delta: float) -> void:
 	var direction = Vector2.RIGHT.rotated(rotation)
 	velocity = direction * speed
 	move_and_slide()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group('Enemy'):
+		queue_free()
+	$Timer.start(3)
+
+
+func _on_timer_timeout() -> void:
+	queue_free()

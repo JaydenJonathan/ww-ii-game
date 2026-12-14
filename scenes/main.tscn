@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdnn84ltombry"]
 
 [ext_resource type="Script" uid="uid://ct472fpsg1nku" path="res://scripts/controller.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://bw2yatltoo8j2" path="res://scenes/label.gd" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="4_jyhfs"]
 
 [sub_resource type="Curve2D" id="Curve2D_sugp2"]
@@ -31,6 +32,16 @@ offset_right = 147.0
 offset_bottom = 360.0
 text = "tower
 "
+
+[node name="Label" type="Label" parent="." unique_id=1259566307]
+offset_left = 41.0
+offset_top = 32.0
+offset_right = 168.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 30
+text = "MONEY:
+"
+script = ExtResource("3_sugp2")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

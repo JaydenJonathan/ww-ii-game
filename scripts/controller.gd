@@ -12,23 +12,23 @@ var ghost_tower: Node2D = null
 # This runs when you click the "Buy Tower" button
 func _on_button_pressed() -> void:
 	# If we are already placing a tower, cancel it
-	if is_placing_tower: 
-		return
+	if globl.money > 100:
+		if is_placing_tower: 
+			return
+		is_placing_tower = true
+		globl.money -= 100
+		# 1. Spawn a transparent "ghost" tower
+		ghost_tower = tower_scene.instantiate()
+		add_child(ghost_tower)
 		
-	is_placing_tower = true
-	
-	# 1. Spawn a transparent "ghost" tower
-	ghost_tower = tower_scene.instantiate()
-	add_child(ghost_tower)
-	
-	# 2. Make it 50% transparent and disable its shooting logic
-	ghost_tower.modulate.a = 0.5
-	ghost_tower.set_process(false) # Stops the ghost from rotating/shooting
-	ghost_tower.set_physics_process(false)
-	
-	# (Optional) If your tower has an Area2D, disable it so the ghost doesn't detect enemies
-	var area = ghost_tower.get_node_or_null("Area2D")
-	if area: area.set_deferred("monitoring", false)
+		# 2. Make it 50% transparent and disable its shooting logic
+		ghost_tower.modulate.a = 0.5
+		ghost_tower.set_process(false) # Stops the ghost from rotating/shooting
+		ghost_tower.set_physics_process(false)
+		
+		# (Optional) If your tower has an Area2D, disable it so the ghost doesn't detect enemies
+		var area = ghost_tower.get_node_or_null("Area2D")
+		if area: area.set_deferred("monitoring", false)
 
 # This makes the ghost tower follow your mouse
 func _process(delta: float) -> void:
