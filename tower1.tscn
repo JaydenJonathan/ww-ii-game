@@ -14,7 +14,7 @@ texture = ExtResource("1_08ph3")
 
 [node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
 position = Vector2(0, -1)
-rotation = -1.5550884
+rotation = 0.0029759407
 scale = Vector2(0.6953125, 0.6953125)
 texture = ExtResource("1_08ph3")
 

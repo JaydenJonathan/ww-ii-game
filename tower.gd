@@ -8,12 +8,21 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	while tracking:
-		ls.append(3)
+	if ls.size() > 0:
+		# 1. Get the first enemy in the list
+		var current_target = ls[0]
+		
+		# 2. Do something with it!
+		# For example, rotate the tower to look at it:
+		$Turret.look_at(current_target.global_position)
+		
+		# Or print its health (if you add a health variable to the enemy script):
+		# print(current_target.health)
+	
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	ls.append(body.global_position)
+	ls.append(body)
 	print("SOMETHING ENTERED: ", body.name, " POS: ", body.global_position)
 	tracking = true
 	print(ls)
@@ -21,4 +30,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	print("SOMETHING LEFT: ", body.name, " POS: ", body.global_position)
-	ls.erase(body.position)
+	ls.erase(body)
