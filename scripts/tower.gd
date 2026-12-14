@@ -1,6 +1,7 @@
 extends Node2D
 var ls = []
 var tracking: bool = false
+const bolet = preload('res://scenes/bullet.tscn')
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -31,3 +32,17 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	print("SOMETHING LEFT: ", body.name, " POS: ", body.global_position)
 	ls.erase(body)
+
+
+func _on_timer_timeout() -> void:
+	# Only shoot if there is an enemy!
+	if ls.size() > 0:
+		var boelet = bolet.instantiate()
+		
+		# 1. Add it to the world FIRST
+		# (Adding it to get_parent() is better so the bullet doesn't drag the tower with it)
+		get_parent().add_child(boelet)
+		
+		# 2. NOW set its global position and rotation
+		boelet.global_position = $Turret.global_position
+		boelet.global_rotation = $Turret.global_rotation
