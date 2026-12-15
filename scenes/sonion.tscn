@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://4vpkwjp38a46"]
 
+[ext_resource type="Script" uid="uid://cn7liyq68iy2m" path="res://scripts/sonion.gd" id="1_5dsq1"]
+
 [node name="Control" type="Control" unique_id=440802298]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_5dsq1")
 
 [node name="Label" type="Label" parent="." unique_id=859927528]
 layout_mode = 0
@@ -59,3 +62,14 @@ CAN YOU USE WHAT YOU HAVE
 AT YOUR DISPOSAL AND SURVIVE?
 OR WILL THE JAPANESE DESTROY 
 AND ASSASINATE YOU?"
+
+[node name="Button" type="Button" parent="." unique_id=233787700]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 505.0
+offset_right = 298.0
+offset_bottom = 552.0
+scale = Vector2(1.2689456, 1.2689456)
+text = "i get it now!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
