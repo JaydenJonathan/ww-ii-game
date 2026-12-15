@@ -26,11 +26,11 @@ gizmo_extents = 128.4
 [node name="Area2D" type="Area2D" parent="." unique_id=702017938]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
-scale = Vector2(1.6830713, 1.6830713)
+scale = Vector2(0.6847368, 0.6847368)
 shape = SubResource("CircleShape2D_08ph3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1148422634]
-wait_time = 4.0
+wait_time = 10.0
 autostart = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

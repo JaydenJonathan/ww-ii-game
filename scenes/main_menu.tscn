@@ -34,6 +34,7 @@ offset_left = 512.0
 offset_top = 400.0
 offset_right = 648.0
 offset_bottom = 504.0
-text = "Credits ^^"
+scale = Vector2(0.9390874, 1)
+text = "TUTORIAL"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

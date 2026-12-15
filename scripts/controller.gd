@@ -9,7 +9,7 @@ var tower2_scene = preload("res://scenes/tower2.tscn") # change path if needed
 @onready var path: Path2D = $Path2D
 
 # Placement rules
-const MIN_PATH_DISTANCE := 60.0
+const MIN_PATH_DISTANCE := 100.0
 const MIN_TOWER_DISTANCE := 50.0
 
 # Costs
@@ -111,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var pos := get_global_mouse_position()
 
 		# Right click = cancel
-		if event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.button_index == MOUSE_BUTTON_RIGHT or Input.is_key_pressed(KEY_C):
 			cancel_placing()
 			return
 
@@ -131,11 +131,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_timer_timeout() -> void:
 	var follower = PathFollow2D.new()
 	path.add_child(follower)
-
+	
 	var s = sonion.instantiate()
 	s.add_to_group('Enemy')
 	follower.add_child(s)
 	s.position = Vector2.ZERO
+	
 
 
 

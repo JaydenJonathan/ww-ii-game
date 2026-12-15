@@ -28,5 +28,8 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 func _on_timer_timeout() -> void:
 	print("spray tick, ls=", ls.size())  # debug
+	$Turret.modulate.a = 30
+	await get_tree().create_timer(0.05).timeout
 	if ls.size() > 0:
 		attac()
+	$Turret.modulate.a = 100
