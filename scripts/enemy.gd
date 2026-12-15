@@ -28,5 +28,5 @@ func take_damage(v):
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group('boelete'):
 		# When the enemy dies, we must delete the parent so the empty car disappears
-		take_damage(1)
+		take_damage(body.damage)
 		body.queue_free()
