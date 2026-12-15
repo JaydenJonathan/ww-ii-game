@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cdnn84ltombry"]
 
 [ext_resource type="Script" uid="uid://ct472fpsg1nku" path="res://scripts/controller.gd" id="1_sugp2"]
-[ext_resource type="Script" uid="uid://bw2yatltoo8j2" path="res://scenes/label.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://bw2yatltoo8j2" path="res://scripts/label.gd" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://p0ojorfat485" path="res://scenes/tower2.tscn" id="4_tbgi4"]
 
 [sub_resource type="Curve2D" id="Curve2D_sugp2"]
 _data = {
@@ -23,6 +24,7 @@ rotation = -0.02988998
 texture = ExtResource("4_jyhfs")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1569240436]
+position = Vector2(-41, 42)
 curve = SubResource("Curve2D_sugp2")
 
 [node name="Button" type="Button" parent="." unique_id=632055062]
@@ -31,6 +33,14 @@ offset_top = 265.0
 offset_right = 147.0
 offset_bottom = 360.0
 text = "tower
+"
+
+[node name="Button2" type="Button" parent="." unique_id=81589746]
+offset_left = 34.0
+offset_top = 146.0
+offset_right = 152.0
+offset_bottom = 241.0
+text = "spray attac
 "
 
 [node name="Label" type="Label" parent="." unique_id=1259566307]
@@ -44,5 +54,9 @@ text = "MONEY:
 "
 script = ExtResource("3_sugp2")
 
+[node name="Node2D" parent="." unique_id=442927498 instance=ExtResource("4_tbgi4")]
+position = Vector2(276, 468)
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
