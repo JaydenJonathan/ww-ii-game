@@ -5,7 +5,8 @@ var sonion = preload('res://scenes/enemy.tscn')
 # Towers
 var tower1_scene = preload("res://scenes/tower1.tscn")
 var tower2_scene = preload("res://scenes/tower2.tscn")
-var tower3_scene = preload("res://scenes/tower3.tscn") # change path if needed
+var tower3_scene = preload("res://scenes/tower3.tscn")
+var tower4_scene = preload("res://scenes/tower4.tscn") # change path if needed
 
 
 @onready var path: Path2D = $Path2D
@@ -17,6 +18,8 @@ const MIN_TOWER_DISTANCE := 50.0
 # Costs
 const COST_TOWER1 := 100
 const COST_TOWER2 := 150
+const COST_TOWER3 := 200
+const COST_TOWER4 := 500 # set whatever you want
 const COST_TOWER3 := 500 # set whatever you want
 
 var is_placing_tower: bool = false
@@ -155,3 +158,9 @@ func _on_button_2_pressed() -> void:
 
 func _on_button_3_pressed() -> void:
 	start_placing(tower3_scene, COST_TOWER3)
+	
+
+
+
+func _on_button_4_pressed() -> void:
+	start_placing(tower4_scene, COST_TOWER4)

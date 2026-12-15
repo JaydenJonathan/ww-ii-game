@@ -1,7 +1,7 @@
 extends Node2D
 var ls = []
 var tracking: bool = false
-const bolet = preload('res://scenes/bullet.tscn')
+const bolet = preload('res://scenes/heavy_bullet.tscn')
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
