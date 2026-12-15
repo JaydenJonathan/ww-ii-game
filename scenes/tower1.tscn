@@ -7,7 +7,6 @@
 radius = 291.61963
 
 [node name="Node2D" type="Node2D" unique_id=442927498]
-scale = Vector2(0.76126623, 0.7590071)
 script = ExtResource("1_tgan8")
 
 [node name="Base" type="Sprite2D" parent="." unique_id=937159459]

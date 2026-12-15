@@ -7,7 +7,6 @@
 size = Vector2(112.998634, 118.61267)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1278903828]
-scale = Vector2(0.6, 0.60346127)
 script = ExtResource("1_4gyqm")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1996305444]
