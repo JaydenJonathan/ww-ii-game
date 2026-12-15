@@ -17,7 +17,7 @@ const MIN_TOWER_DISTANCE := 50.0
 # Costs
 const COST_TOWER1 := 100
 const COST_TOWER2 := 150
-const COST_TOWER3 := 200 # set whatever you want
+const COST_TOWER3 := 500 # set whatever you want
 
 var is_placing_tower: bool = false
 var ghost_tower: Node2D = null
