@@ -20,7 +20,6 @@ const COST_TOWER1 := 100
 const COST_TOWER2 := 150
 const COST_TOWER3 := 200
 const COST_TOWER4 := 500 # set whatever you want
-const COST_TOWER3 := 500 # set whatever you want
 
 var is_placing_tower: bool = false
 var ghost_tower: Node2D = null
@@ -136,7 +135,9 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- ENEMY SPAWNER ---
 func _on_timer_timeout() -> void:
 	var follower = PathFollow2D.new()
+	follower.loop = false  # <--- ADD THIS LINE! This stops the teleporting!
 	path.add_child(follower)
+	
 	
 	var s = sonion.instantiate()
 	s.add_to_group('Enemy')
