@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://p0ojorfat485"]
+
+[ext_resource type="Script" uid="uid://c3u332m78n1y2" path="res://scripts/spread_dmg.gd" id="1_soieh"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_31gj7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
+radius = 291.61963
+
+[node name="Node2D" type="Node2D" unique_id=442927498]
+scale = Vector2(0.76126623, 0.7590071)
+script = ExtResource("1_soieh")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=937159459]
+texture = ExtResource("2_31gj7")
+
+[node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
+position = Vector2(0, -1)
+rotation = 0.0029759407
+scale = Vector2(0.90595603, 0.90595603)
+texture = ExtResource("2_31gj7")
+
+[node name="Muzzle" type="Marker2D" parent="Turret" unique_id=2095429105]
+rotation = 1.5707964
+gizmo_extents = 128.4
+
+[node name="Area2D" type="Area2D" parent="." unique_id=702017938]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
+scale = Vector2(0.6847368, 0.6847368)
+shape = SubResource("CircleShape2D_08ph3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1148422634]
+wait_time = 10.0
+autostart = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
