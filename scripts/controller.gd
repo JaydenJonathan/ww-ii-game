@@ -135,7 +135,9 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- ENEMY SPAWNER ---
 func _on_timer_timeout() -> void:
 	var follower = PathFollow2D.new()
+	follower.loop = false  # <--- ADD THIS LINE! This stops the teleporting!
 	path.add_child(follower)
+	
 	
 	var s = sonion.instantiate()
 	s.add_to_group('Enemy')

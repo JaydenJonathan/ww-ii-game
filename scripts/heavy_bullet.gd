@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
-var speed = 1000.0 # Make it faster!
-var damage = 50
+var speed = 3000.0 # Make it faster!
+var damage = 70
 
 func _physics_process(delta: float) -> void:
 	# Calculate direction based on the bullet's current rotation
+	print("I AM ALIVE AND MOVING!")
 	var direction = Vector2.RIGHT.rotated(rotation)
 	velocity = direction * speed
 	move_and_slide()
