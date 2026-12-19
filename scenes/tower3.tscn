@@ -2,16 +2,22 @@
 
 [ext_resource type="Script" uid="uid://bmfa8b4vxr4xi" path="res://scripts/tower.gd" id="1_soieh"]
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_31gj7"]
+[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://CIRCLE_RANGE.png" id="2_djn6s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
 radius = 291.61963
 
 [node name="Node2D" type="Node2D" unique_id=442927498]
-modulate = Color(0.84672415, 0, 0.19480842, 1)
 script = ExtResource("1_soieh")
 
+[node name="range" type="Sprite2D" parent="." unique_id=109021714]
+self_modulate = Color(1, 1, 1, 0.3137255)
+position = Vector2(4, -5)
+scale = Vector2(1.6527778, 1.6587301)
+texture = ExtResource("2_djn6s")
+
 [node name="Base" type="Sprite2D" parent="." unique_id=937159459]
-modulate = Color(0.9082953, 0, 0.21104896, 1)
+modulate = Color(0.9098039, 0, 0.21176471, 0.972549)
 texture = ExtResource("2_31gj7")
 
 [node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
@@ -28,6 +34,7 @@ gizmo_extents = 128.4
 [node name="Area2D" type="Area2D" parent="." unique_id=702017938]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
+position = Vector2(2, -1)
 shape = SubResource("CircleShape2D_08ph3")
 debug_color = Color(3.85046e-07, 0.60724133, 0.6583158, 0.41960785)
 

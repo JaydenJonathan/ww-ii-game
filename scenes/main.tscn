@@ -7,11 +7,12 @@
 
 [sub_resource type="Curve2D" id="Curve2D_sugp2"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -3, 536, 0, 0, 0, 0, 234, 541, 0, 0, 0, 0, 236, 46, 0, 0, 0, 0, 492.51553, 466.99997, 0, 0, 0, 0, 741, 262, 0, 0, 0, 0, 794.5977, 505.99994, 0, 0, 0, 0, 992.8018, 486.99994, 0, 0, 0, 0, 852, 61, 0, 0, 0, 0, 1151, 71, 0, 0, 0, 0, 1385.6279, 129.99998, 0, 0, 0, 0, 1685.3221, 789.99994, 0, 0, 0, 0, 1796.3641, 423.99997, 0, 0, 0, 0, 3465.577, 393.99997)
+"points": PackedVector2Array(0, 0, 0, 0, -3, 536, 0, 0, 0, 0, 234, 541, 0, 0, 0, 0, 398.18948, 550.99994, 0, 0, 0, 0, 492.51553, 466.99997, 0, 0, 0, 0, 693.10767, 551.99994, 0, 0, 0, 0, 794.5977, 505.99994, 0, 0, 0, 0, 992.8018, 486.99994, 0, 0, 0, 0, 1267.4219, 540.99994, 0, 0, 0, 0, 1457.268, 560.99994, 0, 0, 0, 0, 1510.998, 566.99994, 0, 0, 0, 0, 1734.2761, 583.99994, 0, 0, 0, 0, 1974.2703, 596.99994, 0, 0, 0, 0, 2582.0166, 563.99994, 0, 0, 0, 0, 3465.577, 393.99997)
 }
-point_count = 13
+point_count = 14
 
 [node name="Node2D" type="Node2D" unique_id=199880070]
+position = Vector2(13, 3)
 script = ExtResource("1_sugp2")
 
 [node name="Timer" type="Timer" parent="." unique_id=1610670601]
@@ -34,32 +35,47 @@ zoom = Vector2(0.4, 0.4)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=370937191]
 
-[node name="Button 3" type="Button" parent="CanvasLayer" unique_id=2124640170]
-offset_left = 6.0
-offset_top = 273.0
-offset_right = 114.0
-offset_bottom = 327.0
-text = "machine gun
-200 $ "
-
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=632055062]
-offset_left = 6.0
-offset_top = 212.0
-offset_right = 118.0
-offset_bottom = 266.0
+offset_left = 8.0
+offset_top = 90.0
+offset_right = 120.0
+offset_bottom = 144.0
 text = "basic shooter
 100 $
 "
 
 [node name="Button2" type="Button" parent="CanvasLayer" unique_id=81589746]
-offset_left = 6.0
-offset_top = 153.0
-offset_right = 110.0
-offset_bottom = 207.0
+offset_left = 7.0
+offset_top = 149.0
+offset_right = 111.0
+offset_bottom = 203.0
 scale = Vector2(1.0030024, 1.0023926)
 text = "spray attack
  150$
 "
+
+[node name="Button3" type="Button" parent="CanvasLayer" unique_id=2124640170]
+offset_left = 6.0
+offset_top = 208.0
+offset_right = 114.0
+offset_bottom = 262.0
+text = "machine gun
+200 $ "
+
+[node name="Button4" type="Button" parent="CanvasLayer" unique_id=622091034]
+offset_left = 6.0
+offset_top = 267.0
+offset_right = 113.0
+offset_bottom = 321.0
+text = "tank
+500 $"
+
+[node name="Button5" type="Button" parent="CanvasLayer" unique_id=1669578835]
+offset_left = 7.0
+offset_top = 329.0
+offset_right = 113.0
+offset_bottom = 374.0
+text = "scout vehicle"
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1259566307]
 offset_left = 7.000004
@@ -72,14 +88,6 @@ text = "MONEY:
 "
 script = ExtResource("3_sugp2")
 
-[node name="Button4" type="Button" parent="CanvasLayer" unique_id=622091034]
-offset_left = 6.0
-offset_top = 334.0
-offset_right = 113.0
-offset_bottom = 388.0
-text = "tank
-500 $"
-
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=2126702579]
 offset_left = 247.0
 offset_top = 17.0
@@ -89,7 +97,8 @@ value = 100.0
 script = ExtResource("4_tbgi4")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="pressed" from="CanvasLayer/Button 3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button5" to="." method="_on_button_5_pressed"]
