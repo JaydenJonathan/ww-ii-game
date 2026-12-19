@@ -1,5 +1,5 @@
 extends Node
-var money = 500
+var money = 10000
 var base_health = 100
 signal base_health_changed(new_health)
 
