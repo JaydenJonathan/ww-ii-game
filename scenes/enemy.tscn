@@ -3,12 +3,45 @@
 [ext_resource type="Script" uid="uid://yi3kkqytmdb2" path="res://scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="1_7k104"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(133.33331, 130.11162)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7k104"]
 size = Vector2(112.998634, 118.61267)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1278903828]
 scale = Vector2(0.6, 0.60346127)
 script = ExtResource("1_4gyqm")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1468873570]
+position = Vector2(-90, -115.9975)
+scale = Vector2(1.0000001, 1)
+
+[node name="enemy type" type="Label" parent="Node2D" unique_id=2007628718]
+visible = false
+offset_left = -1.6666476
+offset_top = -129.25433
+offset_right = 221.6667
+offset_bottom = -77.88402
+theme_override_font_sizes/font_size = 36
+text = "Basic enemy"
+
+[node name="enemy health" type="Label" parent="Node2D/enemy type" unique_id=458938605]
+layout_mode = 0
+offset_left = 1.6666489
+offset_top = 44.74189
+offset_right = 225.0
+offset_bottom = 96.1122
+theme_override_font_sizes/font_size = 36
+text = "Health : 10"
+
+[node name="HOVER" type="Area2D" parent="." unique_id=1369237086]
+scale = Vector2(1.0000001, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HOVER" unique_id=1416469432]
+position = Vector2(-2.384185e-06, -1.228487)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_md0e3")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1996305444]
 position = Vector2(1, 0)

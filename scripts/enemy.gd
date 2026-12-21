@@ -1,17 +1,37 @@
 extends CharacterBody2D
 
 var speed = 150.0 # How fast the enemy walks
-var health = 3
+var health = 10
+signal clicked
 
 func _ready() -> void:
 	#$Area2D.body_entered.connect(_on_area_2d_body_entered)
-	pass
-
+	$HOVER.mouse_entered.connect(_on_hover)
+	$HOVER.mouse_exited.connect(_off_hover)
+	$HOVER.input_event.connect(_clicked)
+	
+func _clicked(view, event, idx):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		globl.DATA_things_type = "ENEMY"
+		globl.DATA_name = "basic enemy"
+		globl.DATA_health = str(health)
+		globl.DATA_note = "its a standart normal enemy"
+		clicked.emit()
+	
+	
+	
+func _on_hover():
+	$"Node2D/enemy type".visible = true
+	$"Node2D/enemy type/enemy health".text = "HP : " + str(health)
+	
+func _off_hover(): 
+	$"Node2D/enemy type".visible = false
+	
 func _physics_process(delta: float) -> void:
 	# Get the PathFollow2D parent that the spawner created
 	var parent = get_parent()
 	
-	# ERROR: [output overflow, print less text!]
+	
 
 	
 	# Tell the parent to move forward along the path
@@ -26,6 +46,9 @@ func _physics_process(delta: float) -> void:
 			parent.queue_free()
 			return
 			#parent.queue_free()
+			
+func _process(delta):
+	$Node2D.global_rotation = 0.0
 
 
 	

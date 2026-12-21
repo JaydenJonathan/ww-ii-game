@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bw2yatltoo8j2" path="res://scripts/label.gd" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dphmruiqq3k2" path="res://scripts/progress_bar.gd" id="4_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cw0o4ld4eqr1o" path="res://profile.jpg" id="5_tbgi4"]
 
 [sub_resource type="Curve2D" id="Curve2D_sugp2"]
 _data = {
@@ -80,7 +81,7 @@ text = "scout vehicle"
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1259566307]
 offset_left = 7.000004
 offset_top = 10.999999
-offset_right = 134.0
+offset_right = 133.99072
 offset_bottom = 98.0
 rotation = 0.0011505183
 theme_override_font_sizes/font_size = 30
@@ -96,9 +97,59 @@ offset_bottom = 44.0
 value = 100.0
 script = ExtResource("4_tbgi4")
 
+[node name="DATA" type="Sprite2D" parent="CanvasLayer" unique_id=687395317]
+visible = false
+position = Vector2(973.75, 469)
+scale = Vector2(0.8195592, 1)
+texture = ExtResource("5_tbgi4")
+
+[node name="DATA_close" type="Button" parent="CanvasLayer/DATA" unique_id=309012017]
+offset_left = 147.94545
+offset_top = -135.0
+offset_right = 165.94545
+offset_bottom = -104.0
+text = "X"
+
+[node name="TYPE" type="Label" parent="CanvasLayer/DATA" unique_id=1351490429]
+offset_left = -169.29828
+offset_top = -134.0
+offset_right = -100.29828
+offset_bottom = -106.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "ENEMY"
+
+[node name="NAME" type="Label" parent="CanvasLayer/DATA" unique_id=276586889]
+offset_left = -168.07813
+offset_top = -102.0
+offset_right = -93.078125
+offset_bottom = -74.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "NAME : "
+
+[node name="HEALTH" type="Label" parent="CanvasLayer/DATA" unique_id=939328132]
+offset_left = -166.85797
+offset_top = -64.0
+offset_right = -97.85797
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "HEALTH :"
+
+[node name="NOTE" type="Label" parent="CanvasLayer/DATA" unique_id=286632509]
+offset_left = -169.29828
+offset_top = -20.0
+offset_right = -100.29828
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "NOTE :"
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button4" to="." method="_on_button_4_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="CanvasLayer/DATA/DATA_close" to="." method="_on_data_close_pressed"]

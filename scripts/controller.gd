@@ -8,6 +8,7 @@ var tower2_scene = preload("res://scenes/tower2.tscn")
 var tower3_scene = preload("res://scenes/tower3.tscn")
 var tower4_scene = preload("res://scenes/tower4.tscn") # change path if needed
 var towerRADAR_scene = preload("res://scenes/towerRADAR.tscn")
+var towerROCKET_scene = preload("res://scenes/towerROCKET.tscn")
 
 @onready var path: Path2D = $Path2D
 
@@ -21,6 +22,7 @@ const COST_TOWER2 := 150
 const COST_TOWER3 := 200
 const COST_TOWER4 := 500 # set whatever you want
 const COST_TOWERradar := 400
+const COST_TOWERrocket := 450
 
 
 
@@ -173,12 +175,25 @@ func _on_timer_timeout() -> void:
 	
 	
 	var s = sonion.instantiate()
+	
+	s.clicked.connect(display_DATA)
 	s.add_to_group('Enemy')
 	follower.add_child(s)
 	s.position = Vector2.ZERO
 	
-
-
+	
+	
+	
+func display_DATA():
+	$CanvasLayer/DATA/TYPE.text = globl.DATA_things_type
+	$CanvasLayer/DATA/NAME.text = "NAME :" + globl.DATA_name
+	$CanvasLayer/DATA/HEALTH.text = "HEALTH :" + globl.DATA_health
+	$CanvasLayer/DATA/NOTE.text = "NOTE :" +globl.DATA_note
+	
+	$CanvasLayer/DATA.visible = true
+	
+func _on_data_close_pressed() -> void:
+	$CanvasLayer/DATA.visible = false
 
 
 
