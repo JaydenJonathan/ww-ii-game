@@ -7,7 +7,8 @@ var tower1_scene = preload("res://scenes/tower1.tscn")
 var tower2_scene = preload("res://scenes/tower2.tscn")
 var tower3_scene = preload("res://scenes/tower3.tscn")
 var tower4_scene = preload("res://scenes/tower4.tscn") # change path if needed
-
+var towerRADAR_scene = preload("res://scenes/towerRADAR.tscn")
+var towerROCKET_scene = preload("res://scenes/towerROCKET.tscn")
 
 @onready var path: Path2D = $Path2D
 
@@ -20,6 +21,14 @@ const COST_TOWER1 := 100
 const COST_TOWER2 := 150
 const COST_TOWER3 := 200
 const COST_TOWER4 := 500 # set whatever you want
+const COST_TOWERradar := 400
+const COST_TOWERrocket := 450
+
+
+
+# ADD THESE TWO LINES:
+var ghost_original_range_scale: Vector2 = Vector2.ONE
+var ghost_original_area_scale: Vector2 = Vector2.ONE
 
 var is_placing_tower: bool = false
 var ghost_tower: Node2D = null
@@ -50,6 +59,11 @@ func start_placing(scene: PackedScene, cost: int) -> void:
 	ghost_tower = scene.instantiate()
 	add_child(ghost_tower)
 	ghost_tower.modulate = Color(1, 1, 1, 0.5)
+	
+	var temp_range = ghost_tower.get_node_or_null("range")
+	var temp_area = ghost_tower.get_node_or_null("Area2D")
+	if temp_range: ghost_original_range_scale = temp_range.scale
+	if temp_area: ghost_original_area_scale = temp_area.scale
 
 	# Stop the ghost from shooting/moving
 	ghost_tower.set_process(false)
@@ -81,10 +95,29 @@ func _process(delta: float) -> void:
 		var pos := get_global_mouse_position()
 		ghost_tower.global_position = pos
 
+		var is_buffed = false
+		var radars = get_tree().get_nodes_in_group("supportRADAR")
+
+		for radar in radars:
+			var aura = radar.get_node_or_null("AreaRADAR")   # matches your tree
+			if aura:
+				var shape = aura.get_node_or_null("CollisionRADAR")  # matches your tree!
+				if shape and shape.shape is CircleShape2D:
+					if pos.distance_to(radar.global_position) <= shape.shape.radius:
+						is_buffed = true
+						break
+
+		var range_node = ghost_tower.get_node_or_null("range")
+		if range_node:
+			if is_buffed:
+				range_node.scale = ghost_original_range_scale * 1.5
+			else:
+				range_node.scale = ghost_original_range_scale   # ← keeps your editor size, no shrinking!
+
 		if is_valid_placement(pos):
-			ghost_tower.modulate = Color(1, 1, 1, 0.5) # white = valid
+			ghost_tower.modulate = Color(1, 1, 1, 0.5)
 		else:
-			ghost_tower.modulate = Color(1, 0, 0, 0.5) # red = invalid
+			ghost_tower.modulate = Color(1, 0, 0, 0.5)
 
 
 # --- PLACEMENT VALIDATION ---
@@ -128,22 +161,39 @@ func _unhandled_input(event: InputEvent) -> void:
 			real_tower.global_position = pos
 			real_tower.add_to_group("towers")
 			add_child(real_tower)
-
+			var range_node = real_tower.get_node_or_null("range")
+			if range_node:
+				range_node.visible = false
 			cancel_placing()
 
 
 # --- ENEMY SPAWNER ---
 func _on_timer_timeout() -> void:
 	var follower = PathFollow2D.new()
+	follower.loop = false  # <--- ADD THIS LINE! This stops the teleporting!
 	path.add_child(follower)
 	
+	
 	var s = sonion.instantiate()
+	
+	s.clicked.connect(display_DATA)
 	s.add_to_group('Enemy')
 	follower.add_child(s)
 	s.position = Vector2.ZERO
 	
-
-
+	
+	
+	
+func display_DATA():
+	$CanvasLayer/DATA/TYPE.text = globl.DATA_things_type
+	$CanvasLayer/DATA/NAME.text = "NAME :" + globl.DATA_name
+	$CanvasLayer/DATA/HEALTH.text = "HEALTH :" + globl.DATA_health
+	$CanvasLayer/DATA/NOTE.text = "NOTE :" +globl.DATA_note
+	
+	$CanvasLayer/DATA.visible = true
+	
+func _on_data_close_pressed() -> void:
+	$CanvasLayer/DATA.visible = false
 
 
 
@@ -163,3 +213,9 @@ func _on_button_3_pressed() -> void:
 
 func _on_button_4_pressed() -> void:
 	start_placing(tower4_scene, COST_TOWER4)
+	
+
+
+
+func _on_button_5_pressed() -> void:
+	start_placing(towerRADAR_scene, COST_TOWERradar)

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dhcuajuxhw748"]
+
+[ext_resource type="Script" uid="uid://u8h1usnh3byw" path="res://scripts/tower_4.gd" id="1_w1po4"]
+[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://CIRCLE_RANGE.png" id="2_gf75w"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="3_3t8fn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
+radius = 850.67975
+
+[node name="Node2D" type="Node2D" unique_id=442927498]
+script = ExtResource("1_w1po4")
+
+[node name="range" type="Sprite2D" parent="." unique_id=960840374]
+self_modulate = Color(1, 1, 1, 0.3137255)
+position = Vector2(2.4999695, -14.499943)
+scale = Vector2(4.836111, 4.796297)
+texture = ExtResource("2_gf75w")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=937159459]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2.500001, 0.5000038)
+scale = Vector2(0.5859375, 0.80468756)
+texture = ExtResource("3_3t8fn")
+
+[node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
+position = Vector2(-17.519375, -1.2997732)
+rotation = 0.0029759407
+scale = Vector2(1.1221983, 0.2258132)
+texture = ExtResource("3_3t8fn")
+
+[node name="Muzzle" type="Marker2D" parent="Turret" unique_id=2095429105]
+rotation = 1.5707964
+gizmo_extents = 128.4
+
+[node name="Area2D" type="Area2D" parent="." unique_id=702017938]
+position = Vector2(4, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
+position = Vector2(-4, 7)
+shape = SubResource("CircleShape2D_08ph3")
+debug_color = Color(3.85046e-07, 0.60724133, 0.6583158, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=1148422634]
+wait_time = 8.0
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

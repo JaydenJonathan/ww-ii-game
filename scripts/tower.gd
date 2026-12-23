@@ -1,7 +1,7 @@
 extends Node2D
 var ls = []
 var tracking: bool = false
-const bolet = preload('res://scenes/heavy_bullet.tscn')
+const bolet = preload('res://scenes/bullet.tscn')
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -25,13 +25,12 @@ func _process(delta: float) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group('Enemy'):
 		ls.append(body)
-		print("SOMETHING ENTERED: ", body.name, " POS: ", body.global_position)
-		tracking = true
+		
 		print(ls)
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	print("SOMETHING LEFT: ", body.name, " POS: ", body.global_position)
+	
 	ls.erase(body)
 
 

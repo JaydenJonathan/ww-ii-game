@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://nlw13sst3tlo"]
+
+[ext_resource type="Script" uid="uid://cx7eq1j44sgcj" path="res://scripts/towerRADAR.gd" id="1_8md1d"]
+[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://CIRCLE_RANGE.png" id="2_3tadu"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_xqk4h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
+radius = 398.65076
+
+[node name="Node2D" type="Node2D" unique_id=442927498 groups=["supportRADAR"]]
+scale = Vector2(0.76126623, 0.7590071)
+script = ExtResource("1_8md1d")
+
+[node name="range" type="Sprite2D" parent="." unique_id=1825186262]
+self_modulate = Color(1, 1, 1, 0.3137255)
+position = Vector2(0.656826, -7.2463493)
+scale = Vector2(2.287855, 2.2620752)
+texture = ExtResource("2_3tadu")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=937159459]
+texture = ExtResource("2_xqk4h")
+
+[node name="radar head" type="Sprite2D" parent="." unique_id=407908742]
+position = Vector2(0, 2.635023)
+rotation = 0.0029759407
+scale = Vector2(1.1740838, 0.35502532)
+texture = ExtResource("2_xqk4h")
+
+[node name="AreaRADAR" type="Area2D" parent="." unique_id=702017938]
+
+[node name="CollisionRADAR" type="CollisionShape2D" parent="AreaRADAR" unique_id=115214736]
+shape = SubResource("CircleShape2D_08ph3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1148422634]
+autostart = true
+
+[connection signal="area_entered" from="AreaRADAR" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="AreaRADAR" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="AreaRADAR" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

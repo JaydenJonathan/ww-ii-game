@@ -1,5 +1,11 @@
 extends Node
-var money = 500
+var money = 10000
+var base_health = 100
+signal base_health_changed(new_health)
+var DATA_things_type = "A"
+var DATA_name = "A"
+var DATA_health = "A"
+var DATA_note = "A"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

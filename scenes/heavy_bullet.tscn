@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_a8oka"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y25gk"]
-size = Vector2(10.477007, 33.02723)
+size = Vector2(9.260401, 37.531036)
 
 [node name="Bullet" type="CharacterBody2D" unique_id=1557251623 groups=["boelete"]]
 rotation = 0.022952953
@@ -23,10 +23,11 @@ shape = SubResource("RectangleShape2D_y25gk")
 [node name="Area2D" type="Area2D" parent="." unique_id=903882643]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=428809348]
-position = Vector2(4.7683716e-07, -9.536744e-07)
+position = Vector2(-0.60830295, -2.251903)
 shape = SubResource("RectangleShape2D_y25gk")
 
 [node name="Timer" type="Timer" parent="." unique_id=746779997]
+wait_time = 1.033
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
