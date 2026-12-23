@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var speed = 1000.0 # Make it faster!
+var speed = 10000.0 # Make it faster!
 var damage = 50
 
 func _physics_process(delta: float) -> void:
@@ -11,8 +11,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if(body.is_in_group('Enemy')):
-		queue_free()
+	if body.is_in_group('Enemy'):
+		body.take_damage(3) # <- die nigger die
 	$Timer.start(1)
 
 
