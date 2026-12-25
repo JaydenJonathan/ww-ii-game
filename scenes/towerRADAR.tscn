@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://nlw13sst3tlo"]
 
 [ext_resource type="Script" uid="uid://cx7eq1j44sgcj" path="res://scripts/towerRADAR.gd" id="1_8md1d"]
-[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://CIRCLE_RANGE.png" id="2_3tadu"]
-[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_xqk4h"]
+[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://misc/CIRCLE_RANGE.png" id="2_3tadu"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://misc/icon.svg" id="2_xqk4h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
 radius = 398.65076

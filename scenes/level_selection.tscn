@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bb1wk87k208yt"]
+
+[ext_resource type="Script" uid="uid://y4in54hcc8wj" path="res://scenes/contrl.gd" id="1_u1g2d"]
+
+[node name="Control" type="Control" unique_id=1757871590]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u1g2d")
+
+[node name="Label" type="Label" parent="." unique_id=1737693638]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 3.0
+offset_right = 764.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 50
+text = "LEVELS"
+
+[node name="Button" type="Button" parent="." unique_id=182296013]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 246.0
+offset_right = 211.0
+offset_bottom = 328.0
+text = "1"
+
+[node name="Button2" type="Button" parent="." unique_id=155825900]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 240.0
+offset_right = 665.0
+offset_bottom = 322.0
+rotation = -0.008105048
+text = "2"
+
+[node name="Button3" type="Button" parent="." unique_id=794705252]
+layout_mode = 0
+offset_left = 859.0
+offset_top = 233.00002
+offset_right = 1016.0
+offset_bottom = 315.0
+rotation = 0.0030852938
+text = "3"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

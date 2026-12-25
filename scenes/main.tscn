@@ -2,15 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ct472fpsg1nku" path="res://scripts/controller.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://bw2yatltoo8j2" path="res://scripts/label.gd" id="3_sugp2"]
-[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="4_jyhfs"]
+[ext_resource type="Curve2D" uid="uid://t7xjbltifamj" path="res://misc/path3.tres" id="3_tefeu"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://misc/icon.svg" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dphmruiqq3k2" path="res://scripts/progress_bar.gd" id="4_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://cw0o4ld4eqr1o" path="res://profile.jpg" id="5_tbgi4"]
-
-[sub_resource type="Curve2D" id="Curve2D_sugp2"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -3, 536, 0, 0, 0, 0, 234, 541, 0, 0, 0, 0, 398.18948, 550.99994, 0, 0, 0, 0, 492.51553, 466.99997, 0, 0, 0, 0, 693.10767, 551.99994, 0, 0, 0, 0, 794.5977, 505.99994, 0, 0, 0, 0, 992.8018, 486.99994, 0, 0, 0, 0, 1267.4219, 540.99994, 0, 0, 0, 0, 1457.268, 560.99994, 0, 0, 0, 0, 1510.998, 566.99994, 0, 0, 0, 0, 1734.2761, 583.99994, 0, 0, 0, 0, 1974.2703, 596.99994, 0, 0, 0, 0, 2582.0166, 563.99994, 0, 0, 0, 0, 3465.577, 393.99997)
-}
-point_count = 14
+[ext_resource type="Texture2D" uid="uid://cw0o4ld4eqr1o" path="res://misc/profile.jpg" id="5_tbgi4"]
 
 [node name="Node2D" type="Node2D" unique_id=199880070]
 position = Vector2(13, 3)
@@ -28,7 +23,7 @@ texture = ExtResource("4_jyhfs")
 [node name="Path2D" type="Path2D" parent="." unique_id=1569240436]
 position = Vector2(-41.491867, 42)
 scale = Vector2(0.8375205, 1)
-curve = SubResource("Curve2D_sugp2")
+curve = ExtResource("3_tefeu")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=304846476]
 position = Vector2(1425, 807)
