@@ -11,10 +11,6 @@
 position = Vector2(13, 3)
 script = ExtResource("1_sugp2")
 
-[node name="Timer" type="Timer" parent="." unique_id=1610670601]
-wait_time = 3.42
-autostart = true
-
 [node name="marker" type="Sprite2D" parent="." unique_id=403950964]
 position = Vector2(-233.00003, 533.00006)
 rotation = -0.02988998
@@ -92,6 +88,14 @@ offset_bottom = 44.0
 value = 100.0
 script = ExtResource("4_tbgi4")
 
+[node name="WaveLabel" type="Label" parent="CanvasLayer" unique_id=1461617887]
+offset_left = 249.0
+offset_top = 55.0
+offset_right = 344.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 24
+text = "Wave: 1"
+
 [node name="DATA" type="Sprite2D" parent="CanvasLayer" unique_id=687395317]
 visible = false
 position = Vector2(973.75, 469)
@@ -141,7 +145,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "NOTE :"
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_button_3_pressed"]

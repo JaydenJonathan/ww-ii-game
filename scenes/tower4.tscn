@@ -2,41 +2,44 @@
 
 [ext_resource type="Script" uid="uid://u8h1usnh3byw" path="res://scripts/tower_4.gd" id="1_q5kt3"]
 [ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://misc/CIRCLE_RANGE.png" id="2_i85r3"]
-[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://misc/icon.svg" id="2_tea8r"]
+[ext_resource type="Texture2D" uid="uid://ds0lx2orcgg6s" path="res://Screenshot 2026-12-28 at 15.51.07.png" id="3_i85r3"]
+[ext_resource type="Texture2D" uid="uid://dwwtbsvw5nyer" path="res://TANK_HEAD-removebg.png" id="4_i85r3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
 radius = 461.0694
 
 [node name="Node2D" type="Node2D" unique_id=442927498]
+position = Vector2(-2, 3)
 script = ExtResource("1_q5kt3")
 
 [node name="range" type="Sprite2D" parent="." unique_id=960840374]
 self_modulate = Color(1, 1, 1, 0.3137255)
-position = Vector2(1.499983, -5.499948)
+position = Vector2(0, -1)
 scale = Vector2(2.625, 2.6322753)
 texture = ExtResource("2_i85r3")
 
 [node name="Base" type="Sprite2D" parent="." unique_id=937159459]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(0, 2.3841858e-07)
-scale = Vector2(1, 1.484375)
-texture = ExtResource("2_tea8r")
+modulate = Color(0.9108395, 0.9108395, 0.9108395, 1)
+position = Vector2(-0.00024414063, 4.0000153)
+scale = Vector2(0.31034485, 0.2650728)
+texture = ExtResource("3_i85r3")
 
 [node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
-position = Vector2(0, 1.9999981)
-rotation = 0.0029759407
-scale = Vector2(0.84830594, 0.63331515)
-texture = ExtResource("2_tea8r")
+position = Vector2(-0.00012207031, 3.0000153)
+rotation = 3.1530461
+scale = Vector2(0.16475452, 0.21297526)
+texture = ExtResource("4_i85r3")
+offset = Vector2(90, 0)
 
 [node name="Muzzle" type="Marker2D" parent="Turret" unique_id=2095429105]
 rotation = 1.5707964
 gizmo_extents = 128.4
 
 [node name="Area2D" type="Area2D" parent="." unique_id=702017938]
-position = Vector2(4, -3)
+position = Vector2(-3, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
-position = Vector2(-4, 7)
+position = Vector2(4, 15)
 shape = SubResource("CircleShape2D_08ph3")
 debug_color = Color(3.85046e-07, 0.60724133, 0.6583158, 0.41960785)
 
