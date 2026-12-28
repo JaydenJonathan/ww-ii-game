@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://dwsqndi13nvc5"]
+[gd_scene format=3 uid="uid://cc18m6felksk1"]
 
 [ext_resource type="Script" uid="uid://u8h1usnh3byw" path="res://scripts/tower_4.gd" id="1_q5kt3"]
-[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://CIRCLE_RANGE.png" id="2_i85r3"]
-[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://icon.svg" id="2_tea8r"]
+[ext_resource type="Texture2D" uid="uid://dc1fu0b318u7w" path="res://misc/CIRCLE_RANGE.png" id="2_i85r3"]
+[ext_resource type="Texture2D" uid="uid://pwag7rtlaa78" path="res://misc/icon.svg" id="2_tea8r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_08ph3"]
 radius = 461.0694
@@ -41,7 +41,7 @@ shape = SubResource("CircleShape2D_08ph3")
 debug_color = Color(3.85046e-07, 0.60724133, 0.6583158, 0.41960785)
 
 [node name="Timer" type="Timer" parent="." unique_id=1148422634]
-wait_time = 8.0
+wait_time = 5.0
 autostart = true
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

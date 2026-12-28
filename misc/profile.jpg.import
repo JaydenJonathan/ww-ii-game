@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc1fu0b318u7w"
-path="res://.godot/imported/CIRCLE_RANGE.png-8065b69870f30969064608a5e41e8ad4.ctex"
+uid="uid://cw0o4ld4eqr1o"
+path="res://.godot/imported/profile.jpg-b01f9344b82ddad5e8385dcae09f66e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://CIRCLE_RANGE.png"
-dest_files=["res://.godot/imported/CIRCLE_RANGE.png-8065b69870f30969064608a5e41e8ad4.ctex"]
+source_file="res://misc/profile.jpg"
+dest_files=["res://.godot/imported/profile.jpg-b01f9344b82ddad5e8385dcae09f66e3.ctex"]
 
 [params]
 

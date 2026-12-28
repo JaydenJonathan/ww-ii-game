@@ -10,6 +10,12 @@ var tower4_scene = preload("res://scenes/tower4.tscn") # change path if needed
 var towerRADAR_scene = preload("res://scenes/towerRADAR.tscn")
 var towerROCKET_scene = preload("res://scenes/towerROCKET.tscn")
 
+var paths: Dictionary = {
+	"p1": preload("res://misc/path1.tres"),
+	"p2": preload("res://misc/path2.tres"),
+	"p3": preload("res://misc/path3.tres")
+}
+
 @onready var path: Path2D = $Path2D
 
 # Placement rules
@@ -35,6 +41,14 @@ var ghost_tower: Node2D = null
 var placing_scene: PackedScene = null
 var placing_cost: int = 0
 
+
+func _ready() -> void:
+	if globl.LEVEL == 1:
+		$Path2D.curve = paths['p1']
+	elif globl.LEVEL == 2:
+		$Path2D.curve = paths['p2']
+	elif globl.LEVEL == 3:
+		$Path2D.curve = paths['p3']
 
 # --- BUY BUTTONS ---
 func _on_button_pressed() -> void:

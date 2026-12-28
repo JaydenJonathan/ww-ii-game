@@ -10,7 +10,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if ls.size() > 0:
 		var current_target = ls[0]
-		$Turret.look_at(current_target.global_position)
+		var pos = current_target.global_position
+		var dist = $Turret.global_position.distance_to(pos)
+		var travel_time = dist / 10000.0
+# Enemy moves along PathFollow2D at `speed`
+		var parent = current_target.get_parent()
+		var enemy_vel = Vector2.RIGHT.rotated(parent.global_rotation) * current_target.speed
+		var aim_pos = pos + enemy_vel * travel_time
+		$Turret.look_at(aim_pos)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group('Enemy'):
