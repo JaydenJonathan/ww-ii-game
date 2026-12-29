@@ -15,8 +15,9 @@ func _process(delta: float) -> void:
 		
 		# 2. Do something with it!
 		# For example, rotate the tower to look at it:
-		$Turret.look_at(current_target.global_position)
+		var dir = current_target.global_position - $Turret.global_position
 		
+		$Turret.global_rotation = dir.angle()
 		# Or print its health (if you add a health variable to the enemy script):
 		# print(current_target.health)
 	
