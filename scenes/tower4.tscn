@@ -10,6 +10,7 @@ radius = 461.0694
 
 [node name="Node2D" type="Node2D" unique_id=442927498]
 position = Vector2(-2, 3)
+scale = Vector2(1.0029674, 1)
 script = ExtResource("1_q5kt3")
 
 [node name="range" type="Sprite2D" parent="." unique_id=960840374]

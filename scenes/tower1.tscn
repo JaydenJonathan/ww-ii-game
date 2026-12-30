@@ -21,16 +21,6 @@ texture = ExtResource("2_dog3o")
 [node name="Base" type="Sprite2D" parent="." unique_id=937159459]
 texture = ExtResource("1_08ph3")
 
-[node name="Turret" type="Sprite2D" parent="." unique_id=407908742]
-position = Vector2(152.37769, -7.905064)
-rotation = -1.5676063
-scale = Vector2(0.6953125, 0.6953125)
-texture = ExtResource("4_p6asc")
-
-[node name="Muzzle" type="Marker2D" parent="Turret" unique_id=2095429105]
-rotation = 1.5707964
-gizmo_extents = 128.4
-
 [node name="Area2D" type="Area2D" parent="." unique_id=702017938]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=115214736]
@@ -39,6 +29,19 @@ shape = SubResource("CircleShape2D_08ph3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1148422634]
 autostart = true
+
+[node name="Turret" type="Sprite2D" parent="." unique_id=866962664]
+scale = Vector2(0.52801424, 0.52814794)
+
+[node name="toeret" type="Sprite2D" parent="Turret" unique_id=407908742]
+position = Vector2(152.37769, -7.9050636)
+rotation = -1.5676063
+scale = Vector2(0.6953125, 0.6953125)
+texture = ExtResource("4_p6asc")
+
+[node name="Muzzle" type="Marker2D" parent="Turret/toeret" unique_id=2095429105]
+rotation = 1.5707964
+gizmo_extents = 128.4
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

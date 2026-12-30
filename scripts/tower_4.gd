@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 		var current_target = ls[0]
 		var pos = current_target.global_position
 		var dist = $Turret.global_position.distance_to(pos)
-		var travel_time = dist / 10000.0
+		var travel_time = dist / 1000.0
 # Enemy moves along PathFollow2D at `speed`
 		var parent = current_target.get_parent()
 		var enemy_vel = Vector2.RIGHT.rotated(parent.global_rotation) * current_target.speed
