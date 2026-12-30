@@ -45,5 +45,5 @@ func _on_timer_timeout() -> void:
 		get_parent().add_child(boelet)
 		boelet.add_to_group('boelete')
 		# 2. NOW set its global position and rotation
-		boelet.global_position = $Turret.global_position
+		boelet.global_position = $Turret/Muzzle.global_position
 		boelet.global_rotation = $Turret.global_rotation
